@@ -4,9 +4,17 @@ import { Header } from "./components/Header";
 import { PostList } from "./components/PostList";
 import { AuthForm } from "./components/AuthForm";
 import { fetchPosts } from "./api/posts";
+import { useGetMeQuery } from "./api/baseApi";
 import type { Post } from "./types/post";
 
 function App() {
+  const [hasJustLoggedIn, setHasJustLoggedIn] = useState(false);
+  const {
+    data: currentUser,
+    isLoading: isUserLoading,
+    isFetching: isUserFetching,
+    isError: isUserError,
+  } = useGetMeQuery();
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +45,21 @@ function App() {
   return (
     <div className="app">
       <Header title="Публікації" />
-      <AuthForm />
+      {isUserLoading || isUserFetching ? (
+        <p role="status">Перевірка авторизації...</p>
+      ) : currentUser && !isUserError ? (
+        <>
+          {hasJustLoggedIn && <p role="status">Виконано вхід</p>}
+          <p>Ви увійшли як <strong>{currentUser.email}</strong></p>
+        </>
+      ) : (
+        <>
+          {isUserError && (
+            <p role="alert">Не вдалося перевірити авторизацію.</p>
+          )}
+          <AuthForm onLoginSuccess={() => setHasJustLoggedIn(true)} />
+        </>
+      )}
 
       <main className="products-section">
         <h2>Останні дописи</h2>
