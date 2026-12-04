@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import {
   useLoginMutation,
   useRegisterMutation,
-} from "../api/baseApi";
+} from "../api/authApi";
 
 type RegisterFormValues = {
   email: string;
@@ -91,7 +91,7 @@ function isEmailNotFoundError(error: unknown): boolean {
   );
 }
 
-function RegisterForm() {
+export function RegisterForm() {
   const [registerUser, { isLoading, isSuccess }] = useRegisterMutation();
   const {
     register,
@@ -204,7 +204,7 @@ function RegisterForm() {
   );
 }
 
-function LoginForm({ onLoginSuccess }: AuthFormProps) {
+export function LoginForm({ onLoginSuccess }: AuthFormProps) {
   const [loginUser, { isLoading }] = useLoginMutation();
   const {
     register,
