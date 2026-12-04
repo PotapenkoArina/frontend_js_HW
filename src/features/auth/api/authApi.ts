@@ -1,15 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { baseApi } from "../../../shared/api/baseApi";
 
-const baseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "");
 export type UserResponse = {
   id: number;
   email: string;
 };
-
-const baseQuery = fetchBaseQuery({
-  baseUrl,
-  credentials: "include",
-});
 
 export type RegisterRequest = {
   email: string;
@@ -26,10 +20,7 @@ export type RegisterResponse = {
   email: string;
 };
 
-export const baseApi = createApi({
-  reducerPath: "baseApi",
-  baseQuery,
-  tagTypes: ["Me"],
+export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     register: builder.mutation<RegisterResponse, RegisterRequest>({
       query: (body) => ({
@@ -53,4 +44,4 @@ export const baseApi = createApi({
   }),
 });
 
-export const { useRegisterMutation, useLoginMutation, useGetMeQuery } = baseApi;
+export const { useRegisterMutation, useLoginMutation, useGetMeQuery } = authApi;

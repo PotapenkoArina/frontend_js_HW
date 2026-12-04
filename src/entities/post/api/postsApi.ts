@@ -1,4 +1,5 @@
-import type { Category, Post } from "../types/post";
+import { baseApi } from "../../../shared/api/baseApi";
+import type { Category, Post } from "../model/post";
 
 function isCategory(value: unknown): value is Category {
   return (
@@ -25,36 +26,29 @@ function isPost(value: unknown): value is Post {
   );
 }
 
-export async function fetchPosts(signal: AbortSignal): Promise<Post[]> {
-  const baseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
-
-  if (!baseUrl) {
-    throw new Error(
-      "Адресу бекенду не налаштовано. Додайте VITE_API_BASE_URL у файл .env.local і перезапустіть застосунок.",
-    );
-  }
-
-  let apiUrl: URL;
-  try {
-    apiUrl = new URL(`${baseUrl.replace(/\/+$/, "")}/posts`);
-  } catch {
-    throw new Error("VITE_API_BASE_URL має містити коректну адресу бекенду.");
-  }
-
-  const response = await fetch(apiUrl, { signal });
-  if (!response.ok) {
-    throw new Error(`Помилка сервера: ${response.status} ${response.statusText}`);
-  }
-
-  const data: unknown = await response.json();
-  if (!Array.isArray(data)) {
+function validatePosts(response: unknown): Post[] {
+  if (!Array.isArray(response)) {
     throw new Error("Бекенд повернув дописи у неочікуваному форматі.");
   }
 
-  const posts: unknown[] = data;
+  const posts: unknown[] = response;
   if (!posts.every(isPost)) {
     throw new Error("Бекенд повернув дописи у неочікуваному форматі.");
   }
 
   return posts;
 }
+
+export const postsApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getPosts: builder.query<Post[], void>({
+      query: () => ({
+        url: "/posts",
+        credentials: "same-origin",
+      }),
+      transformResponse: validatePosts,
+    }),
+  }),
+});
+
+export const { useGetPostsQuery } = postsApi;

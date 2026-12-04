@@ -1,9 +1,55 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #302044;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+p,
+h1,
+h2 {
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
 .app {
   width: min(100% - 48px, 1240px);
   margin: 24px auto;
 }
 
 .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   padding: 0 0 22px;
 }
 
@@ -15,10 +61,33 @@
   letter-spacing: -0.6px;
 }
 
+.site-header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-nav a,
+.profile-section a,
+.not-found-page a {
+  color: #6436a3;
+  font-weight: 650;
+}
+
 .auth-section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  padding: 8px 0 24px;
+}
+
+.auth-page {
+  max-width: 620px;
   padding: 8px 0 24px;
 }
 
@@ -170,8 +239,17 @@
     padding: 20px 16px;
   }
 
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .site-header h1 {
     font-size: 26px;
+  }
+
+  .site-nav {
+    gap: 12px;
   }
 }
 
